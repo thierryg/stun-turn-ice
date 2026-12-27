@@ -1,0 +1,7 @@
+flowchart TD
+  A[Gather candidates: host/srflx/relay] --> B[Exchange via signaling]
+  B --> C[Pair + prioritize]
+  C --> D[Connectivity checks STUN]
+  D --> E{pair works?}
+  E -- no --> D
+  E -- yes --> F[Nominate + media flows]

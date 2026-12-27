@@ -1,0 +1,31 @@
+Firewall & NAT Security Masterclass
+Copyright (c) 2026 The Authors
+
+EDUCATIONAL / AUTHORIZED-USE LICENSE
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this material (the "Material") to use, copy, modify, and distribute it for
+EDUCATIONAL PURPOSES and AUTHORIZED DEFENSIVE SECURITY WORK, subject to the
+following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Material.
+
+2. The Material includes descriptions and implementations of offensive security
+   techniques. These are provided SOLELY for education and for testing systems
+   you own or are explicitly authorized in writing to test. You are solely
+   responsible for complying with all applicable laws (including, without
+   limitation, computer-misuse, wiretap, and export-control laws).
+
+3. Documentation prose (the docs/ and references/ directories) is additionally
+   available under the Creative Commons Attribution-ShareAlike 4.0 International
+   license (CC BY-SA 4.0).
+
+4. Source code (the src/, scripts/, labs/ and configs/ directories) is
+   additionally available under the MIT License.
+
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE MATERIAL OR ITS USE.

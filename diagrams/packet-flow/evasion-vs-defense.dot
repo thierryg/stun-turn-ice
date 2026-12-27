@@ -1,0 +1,10 @@
+digraph evasion_defense {
+  rankdir=LR; node [shape=box, style=rounded, fontname="Helvetica"];
+  label="Evasion family -> defensive control (Module 06/16)"; labelloc=t;
+  frag[label="Fragmentation"]; ttl[label="TTL games"]; flags[label="Flag scans"];
+  tun[label="Tunneling"]; proto[label="Port/proto misuse"];
+  norm[label="Reassemble + normalize", shape=box, style="rounded,filled", fillcolor=lightgrey];
+  state[label="Stateful: invalid drop", shape=box, style="rounded,filled", fillcolor=lightgrey];
+  egress[label="Egress allowlist + app-ID", shape=box, style="rounded,filled", fillcolor=lightgrey];
+  frag->norm; ttl->norm; flags->state; tun->egress; proto->egress;
+}

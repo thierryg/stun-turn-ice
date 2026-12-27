@@ -1,0 +1,52 @@
+#!/usr/sbin/nft -f
+# Hardened stateful baseline (Module 11/16). Default-deny inbound + forward.
+# Adjust interface names and allowed services before loading:
+#   sudo nft -f configs/nftables/hardened.nft
+flush ruleset
+
+define WAN = "eth0"
+define LAN = "eth1"
+
+table inet filter {
+    set blocklist { type ipv4_addr; flags interval, timeout; }
+
+    chain input {
+        type filter hook input priority 0; policy drop;
+        iif "lo" accept
+        ip saddr @blocklist drop
+        ct state established,related accept
+        ct state invalid drop
+        # ICMP (rate-limited) — do NOT blanket-block (PMTUD)
+        ip protocol icmp icmp type { echo-request } limit rate 5/second accept
+        ip protocol icmp icmp type { destination-unreachable, time-exceeded } accept
+        # ICMPv6 is mandatory for IPv6 to work
+        ip6 nexthdr ipv6-icmp accept
+        # Management: SSH, rate-limited, ideally restricted by source
+        tcp dport 22 ct state new limit rate 15/minute accept
+        # log & drop the rest
+        limit rate 5/minute log prefix "FW-IN-DROP: " level info
+        counter
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        # Example: allow LAN -> WAN egress ONLY for approved services (edit!)
+        iif $LAN oif $WAN tcp dport { 80, 443 } ct state new accept
+        iif $LAN oif $WAN udp dport { 53, 123 } ct state new accept
+        # Everything else (incl. arbitrary egress) is denied by default.
+        limit rate 5/minute log prefix "FW-FWD-DROP: " level info
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}
+
+# NAT example (uncomment & adjust for a router)
+# table ip nat {
+#     chain postrouting { type nat hook postrouting priority 100; oif $WAN masquerade; }
+#     chain prerouting  { type nat hook prerouting priority -100;
+#         iif $WAN tcp dport 443 dnat to 10.0.0.10:443; }
+# }

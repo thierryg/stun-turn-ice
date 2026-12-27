@@ -1,0 +1,28 @@
+cve,product,component,class,impact,remediation,kev
+CVE-2018-13379,Fortinet FortiOS,SSL-VPN web portal,pre-auth path traversal,credential/session file disclosure,patch FortiOS and reset all VPN credentials + MFA,yes
+CVE-2022-40684,Fortinet FortiOS/FortiProxy,admin interface,authentication bypass,full administrative access,patch and restrict mgmt interface + audit admins,yes
+CVE-2023-27997,Fortinet FortiOS,SSL-VPN,heap buffer overflow (pre-auth),remote code execution,patch and limit SSL-VPN exposure,yes
+CVE-2024-21762,Fortinet FortiOS,SSL-VPN,out-of-bounds write,pre-auth remote code execution,patch urgently; disable SSL-VPN if unpatched,yes
+CVE-2024-3400,Palo Alto PAN-OS,GlobalProtect,OS command injection,pre-auth remote code execution,patch; apply mitigations; hunt IOCs,yes
+CVE-2020-2021,Palo Alto PAN-OS,SAML auth,authentication bypass,admin/VPN auth bypass,patch and verify SAML cert validation,yes
+CVE-2018-0101,Cisco ASA,WebVPN XML parser,double free,pre-auth RCE/DoS,patch ASA,no
+CVE-2020-3452,Cisco ASA/FTD,web services,path traversal (read),unauthenticated file disclosure,patch,yes
+CVE-2023-20269,Cisco ASA/FTD,remote access VPN,improper access control,unauthorized VPN access/brute force,patch and enforce MFA,yes
+CVE-2019-19781,Citrix ADC/Gateway,web path,path traversal to RCE,remote code execution,patch and IOC hunt,yes
+CVE-2023-4966,Citrix NetScaler ADC/Gateway,session handling,buffer over-read (Citrix Bleed),session token leak/MFA bypass,patch and terminate all sessions,yes
+CVE-2019-11510,Pulse Connect Secure,web,pre-auth arbitrary file read,credential/key disclosure,patch and rotate secrets,yes
+CVE-2023-46805,Ivanti Connect Secure,web,authentication bypass,part of unauth RCE chain,patch; run integrity checker,yes
+CVE-2024-21887,Ivanti Connect Secure,command injection,command injection,part of unauth RCE chain,patch; rebuild if compromised,yes
+CVE-2021-20016,SonicWall SMA100,web,SQL injection,unauth credential access,patch,yes
+CVE-2020-12695,UPnP (many vendors),SUBSCRIBE/callback,SSRF/amplification (CallStranger),data exfil/DDoS amplification/internal scan,disable UPnP on WAN; update stacks,no
+CVE-2013-0229,libupnp (Portable UPnP SDK),SSDP parser,buffer overflow,crash/RCE on embedded devices,update libupnp; disable UPnP,no
+CVE-2013-0230,libupnp (Portable UPnP SDK),SSDP parser,buffer overflow,crash/RCE on embedded devices,update libupnp; disable UPnP,no
+CVE-2014-9222,RomPager (Misfortune Cookie),HTTP cookie parser,memory corruption,remote gateway takeover,firmware update; disable remote mgmt,no
+CVE-2021-22555,Linux netfilter x_tables,setsockopt compat,heap out-of-bounds write,local privilege escalation/container escape,patch kernel; restrict user namespaces,no
+CVE-2022-25636,Linux netfilter nf_tables,nft_fwd,heap out-of-bounds,local privilege escalation,patch kernel,no
+CVE-2023-0179,Linux netfilter nf_tables,verdict handling,out-of-bounds/info leak,local privilege escalation,patch kernel,no
+CVE-2023-32233,Linux netfilter nf_tables,anonymous sets,use-after-free,local privilege escalation,patch kernel; disable unpriv userns,no
+CVE-2018-5390,Linux kernel TCP,reassembly (SegmentSmack),algorithmic complexity DoS,CPU exhaustion,patch and rate-limit,no
+CVE-2018-5391,Linux kernel IP,fragment reassembly (FragmentSmack),algorithmic complexity DoS,CPU exhaustion,patch and tune frag limits,no
+CVE-2019-11477,Linux kernel TCP,SACK (SACK Panic),integer overflow,kernel panic DoS,patch; mitigate MSS/SACK,no
+CVE-1999-0015,Legacy IP stacks,fragment reassembly (Teardrop),overlapping-fragment DoS,crash,historical - modern stacks fixed,no

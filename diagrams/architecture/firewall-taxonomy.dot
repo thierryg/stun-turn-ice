@@ -1,0 +1,12 @@
+digraph firewall_taxonomy {
+  rankdir=TB; node [shape=box, style=rounded, fontname="Helvetica"];
+  label="Firewall taxonomy by inspection depth (Module 02)"; labelloc=t;
+  pf  [label="Packet filter\n(L3/L4, stateless)"];
+  sf  [label="Stateful filter\n(conntrack, 5-tuple state)"];
+  alg [label="Proxy / ALG\n(L4-L7 relay)"];
+  ngfw[label="NGFW\n(app-ID, user-ID, IPS, TLS inspect)"];
+  waf [label="WAF / RASP\n(L7 app semantics)"];
+  pf -> sf -> alg -> ngfw -> waf;
+  { rank=same; note [shape=note, label="depth increases\nsecurity AND attack surface"]; }
+  waf -> note [style=dotted, arrowhead=none];
+}

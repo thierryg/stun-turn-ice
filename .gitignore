@@ -1,0 +1,29 @@
+# Build artifacts
+output/*
+!output/.gitkeep
+*.pdf
+*.o
+*.obj
+*.a
+*.so
+*.out
+a.out
+src/c/bin/
+src/cpp23/bin/
+src/golang/bin/
+src/rust/target/
+src/nodejs/node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Diagrams rendered from sources
+diagrams/**/*.png
+diagrams/**/*.svg
+
+# Lab captures / scratch
+*.pcap
+*.pcapng
+*.log
+.DS_Store

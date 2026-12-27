@@ -1,0 +1,13 @@
+#!/usr/sbin/nft -f
+# SYN-flood protection via synproxy (Module 05/16). Protects TCP/443.
+table inet synp {
+    chain pre {
+        type filter hook prerouting priority -300;
+        tcp dport 443 tcp flags syn notrack
+    }
+    chain syn {
+        type filter hook input priority -299;
+        tcp dport 443 ct state new,invalid synproxy mss 1460 wscale 7 timestamp sack-perm
+        tcp dport 443 ct state invalid drop
+    }
+}

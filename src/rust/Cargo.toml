@@ -1,0 +1,29 @@
+[package]
+name = "masterclass-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Firewall/NAT masterclass analysis tools (std only, no dependencies)"
+license = "MIT"
+
+[[bin]]
+name = "nat_mapping_analyzer"
+path = "src/bin/nat_mapping_analyzer.rs"
+
+[[bin]]
+name = "log_anomaly_detector"
+path = "src/bin/log_anomaly_detector.rs"
+
+[[bin]]
+name = "stun_server"
+path = "src/bin/stun_server.rs"
+
+[[bin]]
+name = "stun_client"
+path = "src/bin/stun_client.rs"
+
+[lib]
+name = "fwkit"
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 2

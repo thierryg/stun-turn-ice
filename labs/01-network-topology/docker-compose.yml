@@ -1,0 +1,52 @@
+# Lab 01 — isolated topology: client (inside) -- firewall/router -- server (outside)
+# Two private, non-routable Docker networks. Attack traffic stays between nodes.
+#
+#   docker compose up -d
+#   docker compose exec firewall nft -f /opt/lab/fw.nft      # load a ruleset
+#   docker compose exec client ping -c1 server               # test connectivity
+#   docker compose exec firewall tcpdump -ni any             # observe
+#   docker compose down -v                                   # teardown
+name: fw-masterclass-lab01
+services:
+  firewall:
+    build: { context: ../.., dockerfile: labs/01-network-topology/Dockerfile }
+    image: fw-masterclass-lab:latest
+    container_name: lab-firewall
+    cap_add: [NET_ADMIN, NET_RAW]
+    sysctls: { net.ipv4.ip_forward: "1" }
+    networks:
+      inside:  { ipv4_address: 10.10.0.2 }
+      outside: { ipv4_address: 10.30.0.2 }
+
+  client:
+    image: fw-masterclass-lab:latest
+    container_name: lab-client
+    depends_on: [firewall]
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      inside: { ipv4_address: 10.10.0.10 }
+    # route to the outside network via the firewall
+    command: >
+      sh -c "ip route del default || true;
+             ip route add 10.30.0.0/24 via 10.10.0.2;
+             sleep infinity"
+
+  server:
+    image: fw-masterclass-lab:latest
+    container_name: lab-server
+    depends_on: [firewall]
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      outside: { ipv4_address: 10.30.0.10 }
+    command: >
+      sh -c "ip route add 10.10.0.0/24 via 10.30.0.2;
+             python3 /opt/fwkit/python/stun/stun_server.py --port 3478 &
+             sleep infinity"
+
+networks:
+  inside:
+    internal: true          # no gateway to the host — isolated
+    ipam: { config: [ { subnet: 10.10.0.0/24 } ] }
+  outside:
+    internal: true
+    ipam: { config: [ { subnet: 10.30.0.0/24 } ] }

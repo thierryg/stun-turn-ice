@@ -1,0 +1,9 @@
+.git
+output
+references/rfc/*.txt
+src/*/bin
+src/rust/target
+src/golang/bin
+**/__pycache__
+*.pdf
+*.pcap

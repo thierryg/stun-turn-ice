@@ -1,0 +1,12 @@
+digraph netfilter {
+  rankdir=LR; node [shape=box, style=rounded, fontname="Helvetica"];
+  label="Linux packet path & Netfilter hooks (Module 04)"; labelloc=t;
+  nic[label="ingress NIC"]; pre[label="PREROUTING\nconntrack + DNAT"];
+  route[shape=diamond, label="routing\ndecision"];
+  inp[label="INPUT\n(filter: local)"]; local[label="local process"];
+  fwd[label="FORWARD\n(filter: inter-zone)"]; post[label="POSTROUTING\nSNAT/MASQUERADE"];
+  out[label="OUTPUT\n(local-gen)"]; tx[label="egress NIC"];
+  nic->pre->route;
+  route->inp [label="for host"]; inp->local; local->out->post;
+  route->fwd [label="to forward"]; fwd->post->tx;
+}

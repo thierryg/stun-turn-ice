@@ -1,0 +1,13 @@
+digraph nat_behavior {
+  rankdir=LR; node [shape=box, style=rounded, fontname="Helvetica"];
+  label="NAT behavior (RFC 4787): mapping x filtering (Module 03)"; labelloc=t;
+  subgraph cluster_map { label="Mapping"; color=gray;
+    eim[label="EIM\n(endpoint-independent)"]; adm[label="ADM\n(address-dependent)"];
+    apdm[label="APDM\n(addr+port = symmetric)"]; eim->adm->apdm; }
+  subgraph cluster_filt { label="Filtering"; color=gray;
+    eif[label="EIF\n(full cone)"]; adf[label="ADF\n(restricted)"];
+    apdf[label="APDF\n(port-restricted)"]; eif->adf->apdf; }
+  verdict[shape=note, label="EIM+EIM -> hole punching\nAPDM -> TURN relay needed"];
+  apdm->verdict [style=dotted, arrowhead=none];
+  apdf->verdict [style=dotted, arrowhead=none];
+}

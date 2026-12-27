@@ -1,0 +1,245 @@
+[
+  {
+    "cve": "CVE-2018-13379",
+    "product": "Fortinet FortiOS",
+    "component": "SSL-VPN web portal",
+    "class": "pre-auth path traversal",
+    "impact": "credential/session file disclosure",
+    "remediation": "patch FortiOS and reset all VPN credentials + MFA",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2022-40684",
+    "product": "Fortinet FortiOS/FortiProxy",
+    "component": "admin interface",
+    "class": "authentication bypass",
+    "impact": "full administrative access",
+    "remediation": "patch and restrict mgmt interface + audit admins",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2023-27997",
+    "product": "Fortinet FortiOS",
+    "component": "SSL-VPN",
+    "class": "heap buffer overflow (pre-auth)",
+    "impact": "remote code execution",
+    "remediation": "patch and limit SSL-VPN exposure",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2024-21762",
+    "product": "Fortinet FortiOS",
+    "component": "SSL-VPN",
+    "class": "out-of-bounds write",
+    "impact": "pre-auth remote code execution",
+    "remediation": "patch urgently; disable SSL-VPN if unpatched",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2024-3400",
+    "product": "Palo Alto PAN-OS",
+    "component": "GlobalProtect",
+    "class": "OS command injection",
+    "impact": "pre-auth remote code execution",
+    "remediation": "patch; apply mitigations; hunt IOCs",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2020-2021",
+    "product": "Palo Alto PAN-OS",
+    "component": "SAML auth",
+    "class": "authentication bypass",
+    "impact": "admin/VPN auth bypass",
+    "remediation": "patch and verify SAML cert validation",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2018-0101",
+    "product": "Cisco ASA",
+    "component": "WebVPN XML parser",
+    "class": "double free",
+    "impact": "pre-auth RCE/DoS",
+    "remediation": "patch ASA",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2020-3452",
+    "product": "Cisco ASA/FTD",
+    "component": "web services",
+    "class": "path traversal (read)",
+    "impact": "unauthenticated file disclosure",
+    "remediation": "patch",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2023-20269",
+    "product": "Cisco ASA/FTD",
+    "component": "remote access VPN",
+    "class": "improper access control",
+    "impact": "unauthorized VPN access/brute force",
+    "remediation": "patch and enforce MFA",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2019-19781",
+    "product": "Citrix ADC/Gateway",
+    "component": "web path",
+    "class": "path traversal to RCE",
+    "impact": "remote code execution",
+    "remediation": "patch and IOC hunt",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2023-4966",
+    "product": "Citrix NetScaler ADC/Gateway",
+    "component": "session handling",
+    "class": "buffer over-read (Citrix Bleed)",
+    "impact": "session token leak/MFA bypass",
+    "remediation": "patch and terminate all sessions",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2019-11510",
+    "product": "Pulse Connect Secure",
+    "component": "web",
+    "class": "pre-auth arbitrary file read",
+    "impact": "credential/key disclosure",
+    "remediation": "patch and rotate secrets",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2023-46805",
+    "product": "Ivanti Connect Secure",
+    "component": "web",
+    "class": "authentication bypass",
+    "impact": "part of unauth RCE chain",
+    "remediation": "patch; run integrity checker",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2024-21887",
+    "product": "Ivanti Connect Secure",
+    "component": "command injection",
+    "class": "command injection",
+    "impact": "part of unauth RCE chain",
+    "remediation": "patch; rebuild if compromised",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2021-20016",
+    "product": "SonicWall SMA100",
+    "component": "web",
+    "class": "SQL injection",
+    "impact": "unauth credential access",
+    "remediation": "patch",
+    "kev": true
+  },
+  {
+    "cve": "CVE-2020-12695",
+    "product": "UPnP (many vendors)",
+    "component": "SUBSCRIBE/callback",
+    "class": "SSRF/amplification (CallStranger)",
+    "impact": "data exfil/DDoS amplification/internal scan",
+    "remediation": "disable UPnP on WAN; update stacks",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2013-0229",
+    "product": "libupnp (Portable UPnP SDK)",
+    "component": "SSDP parser",
+    "class": "buffer overflow",
+    "impact": "crash/RCE on embedded devices",
+    "remediation": "update libupnp; disable UPnP",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2013-0230",
+    "product": "libupnp (Portable UPnP SDK)",
+    "component": "SSDP parser",
+    "class": "buffer overflow",
+    "impact": "crash/RCE on embedded devices",
+    "remediation": "update libupnp; disable UPnP",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2014-9222",
+    "product": "RomPager (Misfortune Cookie)",
+    "component": "HTTP cookie parser",
+    "class": "memory corruption",
+    "impact": "remote gateway takeover",
+    "remediation": "firmware update; disable remote mgmt",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2021-22555",
+    "product": "Linux netfilter x_tables",
+    "component": "setsockopt compat",
+    "class": "heap out-of-bounds write",
+    "impact": "local privilege escalation/container escape",
+    "remediation": "patch kernel; restrict user namespaces",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2022-25636",
+    "product": "Linux netfilter nf_tables",
+    "component": "nft_fwd",
+    "class": "heap out-of-bounds",
+    "impact": "local privilege escalation",
+    "remediation": "patch kernel",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2023-0179",
+    "product": "Linux netfilter nf_tables",
+    "component": "verdict handling",
+    "class": "out-of-bounds/info leak",
+    "impact": "local privilege escalation",
+    "remediation": "patch kernel",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2023-32233",
+    "product": "Linux netfilter nf_tables",
+    "component": "anonymous sets",
+    "class": "use-after-free",
+    "impact": "local privilege escalation",
+    "remediation": "patch kernel; disable unpriv userns",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2018-5390",
+    "product": "Linux kernel TCP",
+    "component": "reassembly (SegmentSmack)",
+    "class": "algorithmic complexity DoS",
+    "impact": "CPU exhaustion",
+    "remediation": "patch and rate-limit",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2018-5391",
+    "product": "Linux kernel IP",
+    "component": "fragment reassembly (FragmentSmack)",
+    "class": "algorithmic complexity DoS",
+    "impact": "CPU exhaustion",
+    "remediation": "patch and tune frag limits",
+    "kev": false
+  },
+  {
+    "cve": "CVE-2019-11477",
+    "product": "Linux kernel TCP",
+    "component": "SACK (SACK Panic)",
+    "class": "integer overflow",
+    "impact": "kernel panic DoS",
+    "remediation": "patch; mitigate MSS/SACK",
+    "kev": false
+  },
+  {
+    "cve": "CVE-1999-0015",
+    "product": "Legacy IP stacks",
+    "component": "fragment reassembly (Teardrop)",
+    "class": "overlapping-fragment DoS",
+    "impact": "crash",
+    "remediation": "historical - modern stacks fixed",
+    "kev": false
+  }
+]

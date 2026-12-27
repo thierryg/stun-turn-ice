@@ -1,0 +1,21 @@
+# Hardened stateful baseline for iptables-restore (Module 11/16).
+# Load: sudo iptables-restore < configs/iptables/hardened.rules
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -m conntrack --ctstate INVALID -j DROP
+-A INPUT -p icmp --icmp-type echo-request -m limit --limit 5/second -j ACCEPT
+-A INPUT -p icmp --icmp-type destination-unreachable -j ACCEPT
+-A INPUT -p icmp --icmp-type time-exceeded -j ACCEPT
+-A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW -m limit --limit 15/minute -j ACCEPT
+-A INPUT -m limit --limit 5/minute -j LOG --log-prefix "FW-IN-DROP: "
+# Forward: default-deny; allow established + approved egress only
+-A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -m conntrack --ctstate INVALID -j DROP
+-A FORWARD -p tcp -m multiport --dports 80,443 -m conntrack --ctstate NEW -j ACCEPT
+-A FORWARD -p udp -m multiport --dports 53,123 -m conntrack --ctstate NEW -j ACCEPT
+-A FORWARD -m limit --limit 5/minute -j LOG --log-prefix "FW-FWD-DROP: "
+COMMIT

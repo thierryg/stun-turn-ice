@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant C as Client (behind NAT)
+  participant N as NAT
+  participant S as STUN server
+  C->>N: Binding Request (magic cookie, txid)
+  N->>S: src rewritten to reflexive addr
+  S-->>N: Binding Success (XOR-MAPPED-ADDRESS)
+  N-->>C: delivered via mapping

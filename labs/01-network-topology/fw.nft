@@ -1,0 +1,16 @@
+#!/usr/sbin/nft -f
+# Lab firewall ruleset: stateful, default-deny forward. Edit and reload to
+# experiment (e.g., remove the 'invalid drop' to see scans leak).
+flush ruleset
+table inet fw {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    # allow client(inside) -> server(outside) for selected services
+    ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/24 tcp dport { 22, 80, 443 } ct state new accept
+    ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/24 udp dport 3478 ct state new accept
+    ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/24 icmp type echo-request accept
+    log prefix "LAB-FWD-DROP: "
+  }
+}
